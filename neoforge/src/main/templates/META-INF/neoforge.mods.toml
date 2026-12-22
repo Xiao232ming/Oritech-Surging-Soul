@@ -1,3 +1,5 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
 license="${mod_license}"
 
 [[mods]]
@@ -24,6 +26,6 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="oritech"
 type="required"
-versionRange="[2.0.0-exp13,)"
+versionRange="[1.2.12,)"
 ordering="AFTER"
 side="BOTH"

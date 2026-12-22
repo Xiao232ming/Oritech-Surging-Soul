@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "oritechsurgingsoul",
+  "version": "${version}",
+  "name": "Oritech Surging Soul",
+  "description": "An addon for Oritech. Development scaffold.",
+  "authors": [
+    "Xiao232ming"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.xiao232ming.oritechsurgingsoul.fabric.OritechSurgingSoulFabric"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "oritech": ">=1.2.12",
+    "architectury": "*",
+    "geckolib": "*",
+    "athena": "*",
+    "forgeconfigapiport": "*"
+  }
+}
