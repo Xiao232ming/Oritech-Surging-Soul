@@ -1,0 +1,56 @@
+### Gradle ###
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Minecraft Modding ###
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+### 本地补充 / Local additions ###
+# 分发包（gradlew build 后手动拷贝进来）
+dist/
+# 第三方 mod jar：构建已改用 Modrinth Maven，这里只作离线备用（不入库）
+libs/*.jar
+# 运行/构建日志
+*.log
+# 贴图生成脚本输出的对比预览图
+plugin*_preview.png
+plugin*_states.png
+# 智能体规则与中途生成的临时产物/工具（不入库）
+AGENTS.md
+
+# Local agent rules and temporary output
+AGENTS.md
