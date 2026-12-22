@@ -1,6 +1,6 @@
 # Oritech Surging Soul
 
-Oritech 附属模组的独立开发骨架，尚未添加游戏内容；不依赖 Oritech Addons One。
+Oritech 附属模组，当前已添加灵魂容器与灵魂管道的 26.1.2 首版实现；不依赖 Oritech Addons One。
 
 ## 支持矩阵
 
@@ -32,6 +32,15 @@ export PATH="$JAVA_HOME/bin:$PATH"
 - 安装时选择对应加载器的普通 jar，不要安装 sources jar 或 common jar。
 - 测试实例与本地提交/构建规则见本地 AGENTS.md（不进入 Git）。
 - 尚未设置远程仓库，不自动推送。
+
+## 当前内容（26.1.2）
+
+- **灵魂容器**：保存整数灵魂值，容量默认 1000，可在 common config 修改；支持比较器和简单灵魂条界面。
+- **灵魂管道**：复用 Oritech 的通用管网、连接状态、抽取面和管道增幅器机制；使用独立 `soul_pipe_data` 管网数据。
+- 灵魂管道可以从灵魂容器以及 Oritech **奥术触媒**抽取灵魂，目标端按灵魂存储能力注入。
+- 当前资源沿用 Oritech 流体管道模型作为占位外观；灵魂容器复用奥术触媒纹理作为首版占位。
+
+当前实现已通过本地离线 `./gradlew build`，但尚未安装到测试实例，也尚未移植到 `1.21.1`。
 
 ## 许可证和来源
 

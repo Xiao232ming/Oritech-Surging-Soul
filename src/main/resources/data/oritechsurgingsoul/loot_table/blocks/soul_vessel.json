@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"oritechsurgingsoul:soul_vessel"}],"conditions":[{"condition":"minecraft:survives_explosion"}]}]}

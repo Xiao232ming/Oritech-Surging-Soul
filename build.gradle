@@ -38,6 +38,10 @@ repositories {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
+    maven {
+        name = 'SpongePowered'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
 }
 
 base {
@@ -127,6 +131,8 @@ dependencies {
     // Only needed at compile time - the real mod supplies these classes at runtime.
     compileOnly "maven.modrinth:oritech:${oritech_version}"
 
+    // NeoForge ships the Mixin annotation API in the userdev compile classpath.
+
     // Oritech's machine entities extend GeckoLib's GeoBlockEntity, so those classes are needed at
     // compile time whenever the machine entity types are referenced (runtime supply stays with the
     // real mods above).
@@ -167,6 +173,7 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 }
+
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
