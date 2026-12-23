@@ -9,30 +9,38 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class SoulVesselScreen extends AbstractContainerScreen<SoulVesselMenu> {
-    private static final Identifier BACKGROUND = Identifier.fromNamespaceAndPath("oritech", "textures/gui/modular/gui_base.png");
     private static final Identifier SOUL_COMPONENTS = Identifier.fromNamespaceAndPath("oritech", "textures/gui/modular/machine_gui_components_souls.png");
+    // Arcane Catalyst's ScreenProvider.BarConfiguration is (8, 7, 18, 71).
+    private static final int SOUL_BAR_WIDTH = 18;
+    private static final int SOUL_BAR_HEIGHT = 71;
 
     public SoulVesselScreen(SoulVesselMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title, 176, 100);
+        // Keep only the gauge area; the actual sprite region/fill behavior matches SoulDisplayWidget.
+        super(menu, inventory, title, SOUL_BAR_WIDTH, SOUL_BAR_HEIGHT);
         inventoryLabelY = 1000;
     }
 
     @Override
     public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, imageWidth, imageHeight);
         int capacity = Math.max(1, menu.maxSouls());
-        int soulY = topPos + 24 + 72 - (int) ((long) menu.storedSouls() * 72 / capacity);
-        if (soulY < topPos + 24) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, SOUL_COMPONENTS, leftPos + 9, topPos + 24, 0, 0, 14, 72, 256, 256);
-            int fillHeight = Math.max(0, topPos + 96 - soulY);
-            if (fillHeight > 0)
-                graphics.blit(RenderPipelines.GUI_TEXTURED, SOUL_COMPONENTS, leftPos + 10, soulY, 14, 72 - fillHeight, 12, fillHeight, 256, 256);
+        float fillRatio = Math.clamp(menu.storedSouls() / (float) capacity, 0f, 1f);
+        int filledHeight = (int) (SOUL_BAR_HEIGHT * fillRatio);
+
+        // This is the same sprite region and vertical fill calculation as Oritech's SoulDisplayWidget.
+        graphics.blit(RenderPipelines.GUI_TEXTURED, SOUL_COMPONENTS, leftPos, topPos,
+                24, 0, SOUL_BAR_WIDTH, SOUL_BAR_HEIGHT, 24, 96, 98, 96);
+        if (filledHeight > 0) {
+            int drawY = topPos + SOUL_BAR_HEIGHT - filledHeight;
+            int sourceY = SOUL_BAR_HEIGHT - (int) (SOUL_BAR_HEIGHT * fillRatio);
+            int sourceHeight = SOUL_BAR_HEIGHT - sourceY;
+            int sourceX = 98 - (SOUL_BAR_WIDTH * 3) / 2;
+            graphics.blit(RenderPipelines.GUI_TEXTURED, SOUL_COMPONENTS, leftPos, drawY,
+                    sourceX, sourceY, SOUL_BAR_WIDTH, filledHeight, SOUL_BAR_WIDTH, sourceHeight, 98, 96);
         }
     }
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        graphics.text(font, title, 8, 6, 0xFFFFFFFF, false);
-        graphics.text(font, Component.translatable("screen.oritechsurgingsoul.soul_vessel.amount", menu.storedSouls(), menu.maxSouls()), 35, 34, 0xFF1B1B1B, false);
+        // Intentionally empty: the vessel screen contains only the soul-capacity gauge.
     }
 }
