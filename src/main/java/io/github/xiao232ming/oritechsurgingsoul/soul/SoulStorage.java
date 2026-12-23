@@ -13,6 +13,10 @@ public interface SoulStorage {
 
     int storedSouls();
 
+    default SoulStorage getSoulStorage(@Nullable Direction side) {
+        return this;
+    }
+
     int maxSouls();
 
     /** Inserts at most amount souls and returns how many were accepted. */

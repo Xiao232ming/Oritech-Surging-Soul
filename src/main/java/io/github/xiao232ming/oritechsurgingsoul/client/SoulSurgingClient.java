@@ -14,5 +14,6 @@ public final class SoulSurgingClient {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(OritechSurgingSoul.SOUL_VESSEL_MENU.value(), SoulVesselScreen::new);
+        event.register(OritechSurgingSoul.SOUL_PROCESSOR_MENU.value(), SoulProcessorScreen::new);
     }
 }

@@ -1,0 +1,12 @@
+{
+  "ingredient": {
+    "item": "oritech:dubious_container"
+  },
+  "result": {
+    "id": "oritech:unholy_intelligence",
+    "count": 1
+  },
+  "soul_cost": 100,
+  "energy_cost": 25000,
+  "duration": 100
+}
