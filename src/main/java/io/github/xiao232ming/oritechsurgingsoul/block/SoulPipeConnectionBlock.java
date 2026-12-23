@@ -61,10 +61,11 @@ public final class SoulPipeConnectionBlock extends ExtractablePipeConnectionBloc
     public boolean shouldConnect(BlockState current, Direction direction, BlockPos currentPos, Level level, boolean createConnection) {
         BlockPos targetPos = currentPos.relative(direction);
         BlockState targetState = level.getBlockState(targetPos);
-        if (targetState.getBlock() instanceof rearth.oritech.block.blocks.pipes.AbstractPipeBlock pipeBlock)
-            return pipeBlock.isConnectingInDirection(targetState, direction.getOpposite(), targetPos, level, false);
+        // On placement, force the pipe-to-pipe connection before either endpoint has updated its state.
         if (createConnection)
             return isValidConnectionTarget(targetState.getBlock(), level, direction.getOpposite(), targetPos);
+        if (targetState.getBlock() instanceof rearth.oritech.block.blocks.pipes.AbstractPipeBlock pipeBlock)
+            return pipeBlock.isConnectingInDirection(targetState, direction.getOpposite(), targetPos, level, false);
         return isConnectingInDirection(current, direction, currentPos, level, false)
                 && isValidInterfaceTarget(targetState.getBlock(), level, direction.getOpposite(), targetPos);
     }

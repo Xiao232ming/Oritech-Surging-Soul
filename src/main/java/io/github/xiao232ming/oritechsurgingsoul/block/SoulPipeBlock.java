@@ -65,10 +65,12 @@ public final class SoulPipeBlock extends GenericPipeBlock {
     public boolean shouldConnect(BlockState current, Direction direction, BlockPos currentPos, Level level, boolean createConnection) {
         BlockPos targetPos = currentPos.relative(direction);
         BlockState targetState = level.getBlockState(targetPos);
-        if (targetState.getBlock() instanceof rearth.oritech.block.blocks.pipes.AbstractPipeBlock pipeBlock)
-            return pipeBlock.isConnectingInDirection(targetState, direction.getOpposite(), targetPos, level, false);
+        // Match GenericPipeBlock: explicit placement/toggle requests force the initial connection,
+        // even when the neighbour's opposite side is not connected yet.
         if (createConnection)
             return isValidConnectionTarget(targetState.getBlock(), level, direction.getOpposite(), targetPos);
+        if (targetState.getBlock() instanceof rearth.oritech.block.blocks.pipes.AbstractPipeBlock pipeBlock)
+            return pipeBlock.isConnectingInDirection(targetState, direction.getOpposite(), targetPos, level, false);
         return isConnectingInDirection(current, direction, currentPos, level, false)
                 && isValidInterfaceTarget(targetState.getBlock(), level, direction.getOpposite(), targetPos);
     }
