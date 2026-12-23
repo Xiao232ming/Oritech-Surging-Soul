@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "machine_assembled=false": {"model": "oritechsurgingsoul:block/large_soul_vessel"},
+    "machine_assembled=true": {"model": "oritechsurgingsoul:block/large_soul_vessel_assembled"}
+  }
+}

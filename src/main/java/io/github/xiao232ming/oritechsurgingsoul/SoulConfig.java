@@ -8,6 +8,9 @@ public final class SoulConfig {
     public static final ModConfigSpec.IntValue VESSEL_CAPACITY = BUILDER
             .comment("Maximum number of souls stored in one Soul Vessel.")
             .defineInRange("soulVesselCapacity", 1000, 1, Integer.MAX_VALUE);
+    public static final ModConfigSpec.IntValue LARGE_VESSEL_CAPACITY = BUILDER
+            .comment("Maximum number of souls stored in one 2x2x2 Large Soul Vessel.")
+            .defineInRange("largeSoulVesselCapacity", 4000, 1, Integer.MAX_VALUE);
     public static final ModConfigSpec.IntValue PIPE_TRANSFER_RATE = BUILDER
             .comment("Maximum number of souls moved by one Soul Pipe interface per attempt.")
             .defineInRange("soulPipeTransferRate", 10, 1, Integer.MAX_VALUE);
@@ -33,6 +36,14 @@ public final class SoulConfig {
             return Math.max(1, PIPE_TRANSFER_RATE.get());
         } catch (IllegalStateException notLoadedYet) {
             return PIPE_TRANSFER_RATE.getDefault();
+        }
+    }
+
+    public static int largeVesselCapacity() {
+        try {
+            return Math.max(1, LARGE_VESSEL_CAPACITY.get());
+        } catch (IllegalStateException notLoadedYet) {
+            return LARGE_VESSEL_CAPACITY.getDefault();
         }
     }
 

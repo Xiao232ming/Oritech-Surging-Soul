@@ -1,0 +1,21 @@
+{
+  "textures": {
+    "particle": "oritech:models/arcane_catalyst",
+    "casing": "oritech:models/arcane_catalyst"
+  },
+  "elements": [
+    {
+      "name": "large_vessel_2x2x2",
+      "from": [0, 0, 0],
+      "to": [32, 32, 32],
+      "faces": {
+        "north": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+        "east": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+        "south": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+        "west": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+        "up": {"uv": [0, 0, 16, 16], "texture": "#casing"},
+        "down": {"uv": [0, 0, 16, 16], "texture": "#casing"}
+      }
+    }
+  ]
+}

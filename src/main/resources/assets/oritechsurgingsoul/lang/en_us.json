@@ -1,5 +1,6 @@
 {
   "block.oritechsurgingsoul.soul_vessel":"Soul Vessel",
+  "block.oritechsurgingsoul.large_soul_vessel":"Large Soul Vessel",
   "block.oritechsurgingsoul.soul_pipe":"Soul Pipe",
   "itemGroup.oritechsurgingsoul.main":"Oritech Surging Soul",
   "screen.oritechsurgingsoul.soul_vessel.amount":"Souls: %s / %s"

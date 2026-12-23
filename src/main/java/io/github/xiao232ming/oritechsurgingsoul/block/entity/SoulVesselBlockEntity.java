@@ -13,16 +13,21 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
-public final class SoulVesselBlockEntity extends BlockEntity implements SoulStorage, MenuProvider {
-    private int souls;
+public class SoulVesselBlockEntity extends BlockEntity implements SoulStorage, MenuProvider {
+    protected int souls;
 
     public SoulVesselBlockEntity(BlockPos pos, BlockState state) {
-        super(OritechSurgingSoul.SOUL_VESSEL_ENTITY.value(), pos, state);
+        this(OritechSurgingSoul.SOUL_VESSEL_ENTITY.value(), pos, state);
+    }
+
+    protected SoulVesselBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     @Override

@@ -58,6 +58,8 @@ public final class SoulPipeBlock extends GenericPipeBlock {
     public boolean isCompatibleTarget(Block block) {
         return block instanceof SoulPipeBlock || block instanceof SoulPipeConnectionBlock
                 || block == OritechSurgingSoul.SOUL_VESSEL.value()
+                || block instanceof LargeSoulVesselBlock
+                || block instanceof rearth.oritech.block.blocks.processing.MachineCoreBlock
                 || block == rearth.oritech.init.BlockContent.ARCANE_CATALYST.get();
     }
 

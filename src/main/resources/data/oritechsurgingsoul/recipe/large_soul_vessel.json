@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AIA",
+    "IVI",
+    "AIA"
+  ],
+  "key": {
+    "A": {"item": "minecraft:amethyst_shard"},
+    "I": {"tag": "c:ingots/iron"},
+    "V": {"item": "oritechsurgingsoul:soul_vessel"}
+  },
+  "result": {
+    "id": "oritechsurgingsoul:large_soul_vessel",
+    "count": 1
+  }
+}

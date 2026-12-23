@@ -1,5 +1,6 @@
 {
   "block.oritechsurgingsoul.soul_vessel":"灵魂容器",
+  "block.oritechsurgingsoul.large_soul_vessel":"大型灵魂容器",
   "block.oritechsurgingsoul.soul_pipe":"灵魂管道",
   "itemGroup.oritechsurgingsoul.main":"Oritech 灵魂涌流",
   "screen.oritechsurgingsoul.soul_vessel.amount":"灵魂：%s / %s"
